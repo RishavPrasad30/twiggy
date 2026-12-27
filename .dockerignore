@@ -1,0 +1,11 @@
+.env
+.git
+.pytest_cache
+.venv
+__pycache__
+**/__pycache__
+*.py[cod]
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.zip

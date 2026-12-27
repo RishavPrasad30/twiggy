@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twiggy Genie</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Twiggy home">
+      <span class="brand-mark">T</span>
+      <span>Twiggy <strong>Genie</strong></span>
+    </a>
+    <div class="profile-actions" id="profile-actions"></div>
+  </header>
+
+  <main class="shell">
+    <section class="chat-panel" aria-label="Genie chat">
+      <div class="chat-heading">
+        <div>
+          <p class="eyebrow">Your food assistant</p>
+          <h1>What are you craving?</h1>
+        </div>
+        <span class="online" id="voice-status" aria-live="polite"><i></i> Ready</span>
+      </div>
+      <div class="messages" id="messages">
+        <div class="message assistant">
+          <div class="avatar">G</div>
+          <div class="bubble">Hi! Tell me a dish, cuisine, budget, or craving. I’ll respect your diet and allergens.</div>
+        </div>
+      </div>
+      <form class="composer" id="chat-form">
+        <button type="button" class="mic" id="mic" title="Start voice input" aria-label="Start voice input" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"></path></svg>
+        </button>
+        <input id="chat-input" autocomplete="off" placeholder="Try “spicy veg lunch under ₹300”">
+        <button class="send" type="submit">Send</button>
+      </form>
+    </section>
+
+    <aside class="side-panel">
+      <section class="cart-card">
+        <div class="section-heading">
+          <h2>Your cart</h2>
+          <span id="cart-count">0 items</span>
+        </div>
+        <div id="cart-items" class="cart-items">
+          <p class="empty">Nothing here yet.</p>
+        </div>
+        <div class="totals" id="totals"></div>
+      </section>
+      <section class="tracker-card">
+        <div class="section-heading">
+          <h2>Active order</h2>
+          <button id="refresh-order" class="text-button" type="button">Refresh</button>
+        </div>
+        <div id="tracker" class="tracker">
+          <p class="empty">No active order.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="auth-modal">
+    <form method="dialog" id="auth-form">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">Welcome to Twiggy</p>
+          <h2 id="auth-title">Log in</h2>
+        </div>
+        <button class="close" value="cancel" aria-label="Close">×</button>
+      </div>
+      <div id="account-fields">
+        <label>Email<input type="email" name="email" required placeholder="you@example.com"></label>
+        <label>Password<input type="password" name="password" required minlength="8"></label>
+      </div>
+      <div id="signup-fields" hidden>
+        <label>Name<input name="name" placeholder="Your name"></label>
+        <label>Address<input name="address" placeholder="Home address"></label>
+      </div>
+      <div id="profile-fields">
+        <label>City<input name="city" value="Bengaluru"></label>
+        <label>Diet
+          <select name="diet">
+            <option value="veg">Vegetarian</option>
+            <option value="jain">Jain</option>
+            <option value="eggetarian">Eggetarian</option>
+            <option value="nonveg">Non-vegetarian</option>
+          </select>
+        </label>
+        <label>Allergens<input name="allergens" placeholder="peanut, dairy"></label>
+        <label>Budget (₹)<input type="number" name="budget" min="0" value="500"></label>
+      </div>
+      <p class="form-error" id="auth-error"></p>
+      <button class="primary" type="submit" id="auth-submit">Log in</button>
+      <p style="text-align:center"><button type="button" class="text-button" id="auth-switch">Create a new account</button></p>
+    </form>
+  </dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>
